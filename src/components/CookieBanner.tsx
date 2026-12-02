@@ -188,7 +188,7 @@ export default function CookieBanner() {
               {/* Description Text */}
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed text-center w-full">
                 Scrubadub uses cookies to ensure you get the best possible experience when using the app.<br />
-                 <strong>Any personal information gathered is <span style="text-decoration-style: underline;text-decoration-thickness: 1.5px;text-decoration-color: inherit">not</span> shared with or sold to any third-parties.</strong><br />
+                 <strong>Any personal information gathered is <span className="underline decoration-[1.5px]">not</span> shared with or sold to any third-parties.</strong><br />
 
                 {' '}
                 <a 
