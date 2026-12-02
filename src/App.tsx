@@ -311,7 +311,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0F172A] text-slate-300 flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-white">
       {/* Top Navigation Bar */}
-      <header className="min-h-16 h-16 sm:h-20 border-b border-slate-800 flex items-center justify-between py-2 px-3 sm:px-6 bg-[#1E293B] sticky top-0 z-50 shadow-xs">
+      <header className="min-h-16 h-16 sm:h-20 border-b border-slate-800 flex items-center justify-between py-2 px-3 sm:px-6 bg-[#1E293B] relative z-30 shadow-xs">
         <div className="flex items-center gap-2.5">
           <img 
             src={logo} 
@@ -716,12 +716,12 @@ export default function App() {
                     className="p-1 text-white transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
                     {copySuccess ? (
-                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-emerald-400">
+                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase hover:text-emerald-400">
                         <Check className="w-3 h-3" />
                         Copied
                       </span>
                     ) : (
-                      <Copy className="w-3.5 h-3.5 hover:text-emerald-400" />
+                      <Copy className="w-3.5 h-3.5" />
                     )}
                   </button>
                   <button

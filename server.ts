@@ -78,7 +78,7 @@ async function startServer() {
     }
   });
 
-  // AI Regex generation endpoint
+  // AI Regex generation endpoint (publicly accessible to all users, signed in or anonymous)
   app.post('/api/ai/generate-regex', async (req, res) => {
     try {
       const { prompt, sampleText } = req.body;
@@ -88,7 +88,7 @@ async function startServer() {
       }
 
       const client = getAiClient();
-      
+
       const userPrompt = `Generate a structured regular expression pattern based on this description:
 Description: "${prompt}"
 ${sampleText ? `Optional sample text that the regex should match or be tested against: "${sampleText}"` : ''}
@@ -96,11 +96,7 @@ ${sampleText ? `Optional sample text that the regex should match or be tested ag
 Provide a robust regular expression with appropriate flags and replacement strategy (or empty replacement to strip/remove matches).
 Make sure backslashes in the pattern are escaped properly for a valid JSON string (e.g., use \\d instead of \d, \\w instead of \w, etc.).`;
 
-      const response = await client.models.generateContent({
-        model: 'gemini-3.8-flash',
-        contents: userPrompt,
-        config: {
-          systemInstruction: `You are an expert software engineer and regex designer.
+      const systemInstruction = `You are an expert software engineer and regex designer.
 You must construct a highly accurate and robust regular expression based on the user's description.
 You must return your output ONLY as a JSON object matching this schema. Do not include markdown formatting or backticks around the JSON.
 
@@ -112,37 +108,74 @@ Rules for fields:
 - "caseInsensitive": true if matching should ignore case (i flag)
 - "multiline": true if ^ and $ should match start/end of lines (m flag)
 - "dotAll": true if dot (.) should match newline characters (s flag)
-- "explanation": a clear, 1-2 sentence explanation of how the pattern works.`,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              name: { type: Type.STRING },
-              pattern: { type: Type.STRING },
-              replacement: { type: Type.STRING },
-              global: { type: Type.BOOLEAN },
-              caseInsensitive: { type: Type.BOOLEAN },
-              multiline: { type: Type.BOOLEAN },
-              dotAll: { type: Type.BOOLEAN },
-              explanation: { type: Type.STRING },
-            },
-            required: ['name', 'pattern', 'replacement', 'global', 'caseInsensitive', 'multiline', 'dotAll', 'explanation'],
-          },
-        },
-      });
+- "explanation": a clear, 1-2 sentence explanation of how the pattern works.`;
 
-      const textOutput = response.text;
+      const responseSchema = {
+        type: Type.OBJECT,
+        properties: {
+          name: { type: Type.STRING },
+          pattern: { type: Type.STRING },
+          replacement: { type: Type.STRING },
+          global: { type: Type.BOOLEAN },
+          caseInsensitive: { type: Type.BOOLEAN },
+          multiline: { type: Type.BOOLEAN },
+          dotAll: { type: Type.BOOLEAN },
+          explanation: { type: Type.STRING },
+        },
+        required: ['name', 'pattern', 'replacement', 'global', 'caseInsensitive', 'multiline', 'dotAll', 'explanation'],
+      };
+
+      const modelsToTry = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'];
+      let lastError: any = null;
+      let textOutput: string | undefined;
+
+      for (const model of modelsToTry) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const response = await client.models.generateContent({
+              model,
+              contents: userPrompt,
+              config: {
+                systemInstruction,
+                responseMimeType: 'application/json',
+                responseSchema,
+              },
+            });
+            textOutput = response.text;
+            if (textOutput) break;
+          } catch (err: any) {
+            lastError = err;
+            const status = err?.status || err?.code;
+            const msg = String(err?.message || '');
+            const isTransient = status === 503 || status === 429 || msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('429');
+            if (isTransient && attempt === 0) {
+              await new Promise((r) => setTimeout(r, 600));
+              continue;
+            }
+            break;
+          }
+        }
+        if (textOutput) break;
+      }
+
       if (!textOutput) {
-        throw new Error('Gemini model did not return any output text.');
+        throw lastError || new Error('Gemini model did not return any output text.');
       }
 
       const data = JSON.parse(textOutput.trim());
       res.json(data);
     } catch (error: any) {
       console.error('AI regex generation failed:', error);
-      res.status(500).json({ 
-        error: error.message || 'An error occurred while generating the regular expression.' 
-      });
+      let message = error?.message || 'An error occurred while generating the regular expression.';
+      try {
+        const parsed = JSON.parse(message);
+        if (parsed?.error?.message) {
+          message = parsed.error.message;
+        }
+      } catch {
+        // Not a JSON string, keep original message
+      }
+      res.status(500).json({ error: message });
     }
   });
 
