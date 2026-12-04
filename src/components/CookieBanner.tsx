@@ -174,7 +174,7 @@ export default function CookieBanner() {
           role="region"
           className="fixed bottom-0 inset-x-0 z-[90] p-2.5 sm:p-3 animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
         >
-          <div className="max-w-[550px] mx-auto bg-[#131B2E] scale-90 border border-slate-700/80 rounded-xl shadow-2xl py-3 px-3 sm:px-3 text-slate-300 pointer-events-auto backdrop-blur-md">
+          <div className="max-w-[560px] mx-auto bg-[#131B2E] scale-90 border border-slate-700/80 rounded-xl shadow-2xl py-3 px-3 sm:px-3 text-slate-300 pointer-events-auto backdrop-blur-md">
             <div className="flex flex-col items-center text-center gap-2">
               
               {/* Header Title with Cookie Icon on same line */}

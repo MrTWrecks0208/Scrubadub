@@ -346,7 +346,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="flex items-center gap-1 text-[11px] text-slate-400 hover:text-white transition-colors shrink-0"
             >
-              <span>Regex Reference</span>
+              <span>Regex101</span>
               <ExternalLink className="w-3 h-3 text-slate-500" />
             </a>
           </div>
