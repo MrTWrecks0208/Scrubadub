@@ -174,7 +174,7 @@ export default function CookieBanner() {
           role="region"
           className="fixed bottom-0 inset-x-0 z-[90] p-2.5 sm:p-3 animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
         >
-          <div className="max-w-[560px] mx-auto bg-[#131B2E] scale-90 border border-slate-700/80 rounded-xl shadow-2xl py-3 px-3 sm:px-3 text-slate-300 pointer-events-auto backdrop-blur-md">
+          <div className="max-w-[560px] mx-auto bg-[#131B2E] scale-90 border border-slate-700/80 rounded-xl shadow-2xl py-3 px-4 sm:px-4 text-slate-300 pointer-events-auto backdrop-blur-md">
             <div className="flex flex-col items-center text-center gap-2">
               
               {/* Header Title with Cookie Icon on same line */}
@@ -186,7 +186,7 @@ export default function CookieBanner() {
               </div>
 
               {/* Description Text */}
-              <p className="text-[11px] sm:text-xs font-bold text-slate-300 leading-relaxed text-center w-full">
+              <p className="text-[11px] sm:text-[11px] text-nowrap font-semibold text-slate-300 text-center w-full">
                 Scrubadub uses cookies to ensure you get the best possible experience when using the app.<br />
                  <strong>If any personal information is collected, it is <span className="underline decoration-[1.5px]">never</span> shared with or sold to any third-parties.</strong><br />
 
