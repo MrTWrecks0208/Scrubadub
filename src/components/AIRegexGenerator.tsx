@@ -118,7 +118,7 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
             disabled
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder={`"This feature is still in development. Sorry for the inconvenience. - Mr. T-Wrecks, Developer of Scrubadub"`}
+            placeholder={`This feature is still in development. Sorry for the inconvenience. - Mr. T-Wrecks, Developer of Scrubadub`}
             rows={2}
             className="w-full px-3 py-2 text-xs text-slate-300 bg-[#020617] border border-slate-900 cursor-not-allowed rounded outline-none placeholder:text-slate-600 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 resize-none font-sans"
           />
