@@ -118,10 +118,9 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
             Disabled
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder='This feature will be availble soon. Sorry for the inconvenience.'
+            placeholder={`'I'm still working to get this feature just right for you. I apologize for the inconvenience. - Mr. T-Wrecks, Developer of Scrubadub`}
             rows={2}
-            className="w-full px-3 py-2 text-xs text-slate-300 bg-[#020617] border border-slate-900 rounded outline-none placeholder:text-slate-600 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 resize-none font-sans"
-            disabled={isLoading}
+            className="w-full px-3 py-2 text-xs text-slate-300 bg-[#020617] border border-slate-900 cursor-not-allowed rounded outline-none placeholder:text-slate-600 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 resize-none font-sans"
           />
         </div>
 
@@ -129,7 +128,7 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
           <button
             type="submit"
             Disabled
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 text-white rounded text-xs font-bold hover:bg-indigo-500 transition-all shadow-xs cursor-pointer disabled:opacity-40 disabled:pointer-events-none uppercase tracking-wider"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 text-white rounded text-xs font-bold hover:bg-gray-400 cursor-not-allowed transition-all shadow-xs disabled:opacity-40 disabled:pointer-events-none uppercase tracking-wider"
           >
             {isLoading ? (
               <>
