@@ -115,10 +115,10 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
       <form onSubmit={handleGenerate} className="space-y-3">
         <div className="relative">
           <textarea
-            Disabled
+            disabled
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder={`'I'm still working to get this feature just right for you. I apologize for the inconvenience. - Mr. T-Wrecks, Developer of Scrubadub`}
+            placeholder={`"This feature is still in development. Sorry for the inconvenience. - Mr. T-Wrecks, Developer of Scrubadub"`}
             rows={2}
             className="w-full px-3 py-2 text-xs text-slate-300 bg-[#020617] border border-slate-900 cursor-not-allowed rounded outline-none placeholder:text-slate-600 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 resize-none font-sans"
           />
@@ -127,7 +127,7 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
         <div className="flex justify-end">
           <button
             type="submit"
-            Disabled
+            disabled
             className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 text-white rounded text-xs font-bold hover:bg-gray-400 cursor-not-allowed transition-all shadow-xs disabled:opacity-40 disabled:pointer-events-none uppercase tracking-wider"
           >
             {isLoading ? (
