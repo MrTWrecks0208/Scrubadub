@@ -261,14 +261,14 @@ export const AuthModal = memo(function AuthModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80">
-      <div className="relative w-full max-w-sm bg-[#1E293B] border border-slate-800 rounded-xl shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/85">
+      <div className="relative w-full max-w-sm bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden flex flex-col">
         
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-[#131B2E]/60">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/90">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-indigo-400" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200">
+            <Sparkles className="w-4 h-4 text-blue-400" />
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-100">
               {authMode === 'signin' ? 'Sign In' : 'Create Account'}
             </span>
           </div>
@@ -302,7 +302,7 @@ export const AuthModal = memo(function AuthModal({
             type="button"
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="w-full h-9 px-3 flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 rounded-md text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none shadow-xs"
+            className="w-full h-9 px-3 flex items-center justify-center gap-2.5 bg-slate-950 hover:bg-slate-800 text-slate-100 border border-slate-700 rounded-md text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none shadow-xs"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -328,7 +328,7 @@ export const AuthModal = memo(function AuthModal({
           {/* Divider */}
           <div className="relative flex items-center justify-center">
             <div className="w-full border-t border-slate-800"></div>
-            <span className="absolute px-2 bg-[#1E293B] text-[9px] uppercase font-bold tracking-widest text-slate-500">
+            <span className="absolute px-2 bg-slate-900 text-[9px] uppercase font-bold tracking-widest text-slate-400">
               or
             </span>
           </div>
@@ -337,11 +337,11 @@ export const AuthModal = memo(function AuthModal({
             <div className="space-y-3">
               {/* Username Field */}
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+              <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-300 mb-1">
                 Username
               </label>
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 pointer-events-none">
+                <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
                   <AtSign className="w-3.5 h-3.5" />
                 </span>
                 <input
@@ -354,18 +354,18 @@ export const AuthModal = memo(function AuthModal({
                   autoCorrect="off"
                   spellCheck="false"
                   disabled={loading}
-                  className="w-full pl-9 pr-3 py-1.5 bg-[#020617] border border-slate-800 rounded-md text-xs font-mono text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-colors placeholder:text-slate-700"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-md text-xs font-mono text-slate-100 outline-none focus:border-blue-500/70 focus:ring-1 focus:ring-blue-500/40 transition-colors placeholder:text-slate-600"
                 />
               </div>
             </div>
 
             {/* Password Field */}
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+              <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-300 mb-1">
                 Password
               </label>
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 pointer-events-none">
+                <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
                   <Lock className="w-3.5 h-3.5" />
                 </span>
                 <input
@@ -376,7 +376,7 @@ export const AuthModal = memo(function AuthModal({
                   required
                   autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
                   disabled={loading}
-                  className="w-full pl-9 pr-3 py-1.5 bg-[#020617] border border-slate-800 rounded-md text-xs font-mono text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-colors placeholder:text-slate-700"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-md text-xs font-mono text-slate-100 outline-none focus:border-blue-500/70 focus:ring-1 focus:ring-blue-500/40 transition-colors placeholder:text-slate-600"
                 />
               </div>
             </div>
@@ -384,11 +384,11 @@ export const AuthModal = memo(function AuthModal({
             {/* Confirm Password (Signup only) */}
             {authMode === 'signup' && (
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+                <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-300 mb-1">
                   Confirm Password
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
                     <Lock className="w-3.5 h-3.5" />
                   </span>
                   <input
@@ -399,7 +399,7 @@ export const AuthModal = memo(function AuthModal({
                     required={authMode === 'signup'}
                     autoComplete="new-password"
                     disabled={loading}
-                    className="w-full pl-9 pr-3 py-1.5 bg-[#020617] border border-slate-800 rounded-md text-xs font-mono text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-colors placeholder:text-slate-700"
+                    className="w-full pl-9 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-md text-xs font-mono text-slate-100 outline-none focus:border-blue-500/70 focus:ring-1 focus:ring-blue-500/40 transition-colors placeholder:text-slate-600"
                   />
                 </div>
               </div>
@@ -411,7 +411,7 @@ export const AuthModal = memo(function AuthModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-8 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+              className="w-full h-8 flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded-md text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
             >
               {loading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -450,13 +450,13 @@ export const AuthModal = memo(function AuthModal({
             />
 
             {/* Google reCAPTCHA Compliance Notice */}
-            <div className="text-[9.5px] text-slate-500 text-center leading-tight">
+            <div className="text-[9.5px] text-slate-400 text-center leading-tight">
               Protected by reCAPTCHA (
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-300 underline"
+                className="text-slate-300 hover:text-slate-100 underline"
               >
                 Privacy
               </a>
@@ -465,7 +465,7 @@ export const AuthModal = memo(function AuthModal({
                 href="https://policies.google.com/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-300 underline"
+                className="text-slate-300 hover:text-slate-100 underline"
               >
                 Terms
               </a>
@@ -474,9 +474,9 @@ export const AuthModal = memo(function AuthModal({
 
             {/* Data privacy & ownership notice when creating an account */}
             {authMode === 'signup' && (
-              <div className="p-2.5 rounded-md bg-slate-900/90 border border-slate-800 text-[10px] text-slate-400 text-center leading-relaxed space-y-1.5">
-                <p className="text-slate-300/80 leading-normal text-center">
-                  <span className="inline-flex items-center justify-center gap-1.5 font-semibold text-slate-200">
+              <div className="p-2.5 rounded-md bg-slate-950/80 border border-slate-800 text-[10px] text-slate-400 text-center leading-relaxed space-y-1.5">
+                <p className="text-slate-300 leading-normal text-center">
+                  <span className="inline-flex items-center justify-center gap-1.5 font-semibold text-slate-100">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400/90 flex-shrink-0" />
                     <span>Your data belongs to <span className="underline decoration-slate-300 decoration-[1.5px] underline-offset-2">you</span><span className="font-normal text-slate-300">.</span></span>
                   </span>
@@ -488,7 +488,7 @@ export const AuthModal = memo(function AuthModal({
                     href="https://github.com/MrTWrecks0208/Scrubadub/blob/main/Privacy-Policy.md"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 underline underline-offset-2 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 underline underline-offset-2 transition-colors cursor-pointer"
                   >
                     <span>Privacy Policy</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -498,7 +498,7 @@ export const AuthModal = memo(function AuthModal({
                     href="https://github.com/MrTWrecks0208/Scrubadub/blob/main/ToS.md"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 underline underline-offset-2 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 underline underline-offset-2 transition-colors cursor-pointer"
                   >
                     <span>Terms of Service</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -557,7 +557,7 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
   useEffect(() => {
     if (currentUser) {
       const nameStr = (currentUser.displayName || currentUser.email?.split('@')[0] || 'user').trim().toLowerCase();
-      setAvatarUrl(`https://ui-avatars.com/api/?name=${encodeURIComponent(nameStr)}&background=6366f1&color=fff&bold=true&length=2`);
+      setAvatarUrl(`https://ui-avatars.com/api/?name=${encodeURIComponent(nameStr)}&background=2563eb&color=fff&bold=true&length=2`);
     } else {
       setAvatarUrl('');
     }
@@ -591,8 +591,8 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             className={`flex items-center justify-center w-8 h-8 rounded-md border bg-slate-900 transition-all duration-150 cursor-pointer overflow-hidden ${
               isDropdownOpen 
-                ? 'border-indigo-500 ring-2 ring-indigo-500/20' 
-                : 'border-slate-800 hover:border-slate-700 hover:scale-105'
+                ? 'border-blue-400 ring-2 ring-blue-400/25' 
+                : 'border-slate-700 hover:border-slate-500 hover:scale-105'
             }`}
             title={`@${displayUsername}`}
           >
@@ -604,7 +604,7 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
                 className="w-full h-full object-cover rounded-md"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-indigo-600 text-white text-[10px] font-mono font-bold uppercase">
+              <div className="w-full h-full flex items-center justify-center bg-blue-600 text-white text-[10px] font-mono font-bold uppercase">
                 {displayUsername.substring(0, 2)}
               </div>
             )}
@@ -612,32 +612,32 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
 
           {/* Contextual Dropdown Menu */}
           {isDropdownOpen && (
-            <div className="absolute right-0 top-full mt-2 w-52 bg-[#131B2E] border border-slate-800 rounded-md py-1 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-100">
-              <div className="px-3 py-1.5 border-b border-slate-800/60 select-none">
-                <div className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-widest">Logged In As</div>
-                <div className="text-[11px] font-mono font-medium text-indigo-400 mt-0.5 truncate" title={`@${displayUsername}`}>
+            <div className="absolute right-0 top-full mt-2 w-52 bg-slate-950 border border-slate-800 rounded-md py-1 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-100">
+              <div className="px-3 py-1.5 border-b border-slate-800 select-none">
+                <div className="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-widest">Logged In As</div>
+                <div className="text-[11px] font-mono font-medium text-blue-300 mt-0.5 truncate" title={`@${displayUsername}`}>
                   @{displayUsername}
                 </div>
               </div>
               <div className="p-1">
-                <div className="px-2.5 py-1.5 border-b border-slate-800/60 mb-1 space-y-1">
+                <div className="px-2.5 py-1.5 border-b border-slate-800 mb-1 space-y-1">
                   <a 
                     href="https://github.com/MrTWrecks0208/Scrubadub/blob/main/Privacy-Policy.md" 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="flex items-center justify-between text-[11px] text-slate-400 hover:text-white transition-colors"
+                    className="flex items-center justify-between text-[11px] text-slate-300 hover:text-white transition-colors"
                   >
                     <span>Privacy Policy</span>
-                    <ExternalLink className="w-3 h-3 text-slate-500" />
+                    <ExternalLink className="w-3 h-3 text-slate-400" />
                   </a>
                   <a 
                     href="https://github.com/MrTWrecks0208/Scrubadub/blob/main/ToS.md" 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="flex items-center justify-between text-[11px] text-slate-400 hover:text-white transition-colors"
+                    className="flex items-center justify-between text-[11px] text-slate-300 hover:text-white transition-colors"
                   >
                     <span>Terms of Service</span>
-                    <ExternalLink className="w-3 h-3 text-slate-500" />
+                    <ExternalLink className="w-3 h-3 text-slate-400" />
                   </a>
                   <button
                     type="button"
@@ -645,10 +645,10 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
                       setIsDropdownOpen(false);
                       openCookiePreferencesModal('categories');
                     }}
-                    className="w-full flex items-center justify-between text-[11px] text-slate-400 hover:text-white transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center justify-between text-[11px] text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
                   >
                     <span>Cookie Preferences</span>
-                    <Cookie className="w-3 h-3 text-slate-500" />
+                    <Cookie className="w-3 h-3 text-slate-400" />
                   </button>
                 </div>
                 <button
@@ -657,7 +657,7 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
                     setIsDropdownOpen(false);
                     handleSignOut();
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-400 hover:text-red-400 hover:bg-red-950/20 rounded-md transition-colors cursor-pointer text-left font-medium"
+                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-300 hover:text-red-400 hover:bg-red-950/20 rounded-md transition-colors cursor-pointer text-left font-medium"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>
@@ -670,7 +670,7 @@ export default function UserAuth({ onUserChange, openAuthTrigger, onCloseAuthTri
         <button
           type="button"
           onClick={() => handleOpenModal('signin')}
-          className="flex items-center justify-center gap-1.5 h-8 px-3.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-sm hover:shadow-md whitespace-nowrap shrink-0"
+          className="flex items-center justify-center gap-1.5 h-8 px-3.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded-md text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-sm hover:shadow-md whitespace-nowrap shrink-0"
         >
           <LogIn className="w-3.5 h-3.5 shrink-0" />
           <span>Sign In</span>

@@ -15,3 +15,14 @@
     scrollbar-width: none;
   }
 }
+
+.btn-emerald-hover:not(:disabled):hover,
+.btn-emerald-hover:not(:disabled):hover svg {
+  color: #34d399;
+}
+
+.btn-rose-hover:not(:disabled):hover,
+.btn-rose-hover:not(:disabled):hover svg {
+  color: #fb7185;
+}
+

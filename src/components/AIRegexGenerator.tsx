@@ -99,14 +99,14 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
   };
 
   return (
-    <div className="bg-[#1E293B]/20 border border-slate-800 rounded-md overflow-hidden flex flex-col p-4 space-y-4">
+    <div className="bg-slate-800/45 border border-slate-700/80 rounded-md overflow-hidden flex flex-col p-4 space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+      <div className="flex items-center justify-between border-b border-slate-700/80 pb-2.5">
         <div className="flex items-center gap-2">
-          <RefreshCw className="w-4 h-4 text-indigo-400" />
+          <RefreshCw className="w-4 h-4 text-blue-400" />
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">AI Rule Generator</h3>
-            <p className="text-[10px] text-slate-500 font-mono mt-0.5">Describe what pattern to match & replace</p>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-100">AI Rule Generator</h3>
+            <p className="text-[10px] text-slate-400 font-mono mt-0.5">Describe what pattern to match & replace</p>
           </div>
         </div>
       </div>
@@ -118,9 +118,9 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
             disabled
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder={`This feature is still in development. Sorry for the inconvenience. - Mr. T-Wrecks, Developer of Scrubadub`}
+            placeholder={"This feature will be available once it's ready.\n - Mr. T-Wrecks, Scrubadub Creator"}
             rows={2}
-            className="w-full px-3 py-2 text-xs text-slate-300 bg-[#020617] border border-slate-900 cursor-not-allowed rounded outline-none placeholder:text-slate-600 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 resize-none font-sans"
+            className="w-full px-3 py-2 text-xs text-slate-200 bg-slate-950 border border-slate-800 cursor-not-allowed rounded outline-none placeholder:text-slate-500 focus:ring-1 focus:ring-blue-500/50 focus:border-blue-500/50 resize-none font-sans"
           />
         </div>
 
@@ -128,16 +128,16 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
           <button
             type="submit"
             disabled
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 text-white rounded text-xs font-bold hover:bg-gray-400 cursor-not-allowed transition-all shadow-xs disabled:opacity-40 disabled:pointer-events-none uppercase tracking-wider"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 border border-blue-500/40 text-white rounded text-xs font-bold hover:bg-blue-500 cursor-not-allowed transition-all shadow-xs disabled:opacity-40 disabled:pointer-events-none uppercase tracking-wider"
           >
             {isLoading ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-200" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-100" />
                 <span>Generating...</span>
               </>
             ) : (
               <>
-                <RefreshCw className="w-3.5 h-3.5 text-indigo-200" />
+                <RefreshCw className="w-3.5 h-3.5 text-blue-100" />
                 <span>Generate Rule</span>
               </>
             )}
@@ -169,13 +169,13 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
 
       {/* Results Box */}
       {generated && (
-        <div className="bg-[#020617] border border-slate-900 rounded-md p-3.5 space-y-3 animate-fadeIn">
+        <div className="bg-slate-950 border border-slate-800 rounded-md p-3.5 space-y-3 animate-fadeIn">
           {/* Headline */}
-          <div className="flex items-center justify-between border-b border-slate-900 pb-2">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Proposed Rule</span>
               <span className="text-slate-500 text-xs">/</span>
-              <span className="text-xs font-bold text-slate-200 truncate max-w-[180px]">{generated.name}</span>
+              <span className="text-xs font-bold text-slate-100 truncate max-w-[180px]">{generated.name}</span>
             </div>
             
             <button
@@ -204,12 +204,12 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
 
           {/* Regex Display */}
           <div className="space-y-2">
-            <div className="flex flex-col gap-1.5 bg-[#1E293B]/20 border border-slate-900 rounded p-2 font-mono text-xs">
-              <div className="flex items-center gap-1 text-indigo-400">
-                <span className="text-slate-600 font-bold select-none">/</span>
+            <div className="flex flex-col gap-1.5 bg-slate-900/60 border border-slate-800 rounded p-2 font-mono text-xs">
+              <div className="flex items-center gap-1 text-blue-400">
+                <span className="text-slate-500 font-bold select-none">/</span>
                 <span className="text-slate-100 font-semibold break-all">{generated.pattern}</span>
-                <span className="text-slate-600 font-bold select-none">/</span>
-                <span className="text-indigo-300 font-bold">
+                <span className="text-slate-500 font-bold select-none">/</span>
+                <span className="text-blue-300 font-bold">
                   {[
                     generated.global ? 'g' : '',
                     generated.caseInsensitive ? 'i' : '',
@@ -219,19 +219,19 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
                 </span>
               </div>
               
-              <div className="flex items-baseline gap-1.5 text-[11px] text-slate-500 pt-1.5 border-t border-slate-900">
-                <span className="text-[9px] uppercase font-bold text-slate-600 tracking-wider">Subst:</span>
+              <div className="flex items-baseline gap-1.5 text-[11px] text-slate-400 pt-1.5 border-t border-slate-800">
+                <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wider">Subst:</span>
                 {generated.replacement ? (
                   <span className="text-emerald-400 font-bold">"{generated.replacement}"</span>
                 ) : (
-                  <span className="text-slate-600 italic">Strip/delete match</span>
+                  <span className="text-slate-500 italic">Strip/delete match</span>
                 )}
               </div>
             </div>
 
             {/* Explanation */}
-            <div className="flex items-start gap-2 text-[11px] text-slate-400 leading-relaxed bg-slate-950/40 p-2 rounded">
-              <CornerDownRight className="w-3 h-3 text-indigo-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 text-[11px] text-slate-300 leading-relaxed bg-slate-900/70 p-2 rounded">
+              <CornerDownRight className="w-3 h-3 text-blue-400 shrink-0 mt-0.5" />
               <p>{generated.explanation}</p>
             </div>
           </div>

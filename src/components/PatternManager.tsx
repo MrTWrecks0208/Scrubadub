@@ -198,14 +198,14 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#1E293B]/20 border border-slate-800 rounded-md overflow-hidden select-none">
+    <div className="flex flex-col h-full bg-slate-800/45 border border-slate-700/80 rounded-md overflow-hidden select-none">
       {/* Header */}
-      <div className="flex flex-col justify-center px-4 py-3.5 border-b border-slate-800 bg-[#1E293B]/60 gap-2">
+      <div className="flex flex-col justify-center px-4 py-3.5 border-b border-slate-700/80 bg-slate-800/75 gap-2">
         {/* First Line: Scrubbing Rules with count on left, Action buttons on right */}
         <div className="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
-          <h2 className="text-[12px] font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <h2 className="text-[12px] font-bold uppercase tracking-wider text-slate-100 flex items-center gap-2 shrink-0 whitespace-nowrap">
             Rules
-            <span className="inline-flex items-center justify-center px-2 py-0.5 text-[10px] font-mono font-bold bg-[#020617] border border-slate-800 text-indigo-400 rounded-md">
+            <span className="inline-flex items-center justify-center px-2 py-0.5 text-[10px] font-mono font-bold bg-slate-950 border border-slate-700/80 text-blue-400 rounded-md">
               {rules.length}
             </span>
           </h2>
@@ -223,26 +223,26 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
               </button>
             )}
             {rules.length > 0 && (
-              <div className="flex items-center border border-slate-800 rounded-md p-0.5 bg-[#020617] h-6.5 text-[9px] font-mono flex-shrink-0">
+              <div className="flex items-center border border-slate-700/80 rounded-md p-0.5 bg-slate-950 h-6.5 text-[9px] font-mono flex-shrink-0">
                 <button
                   type="button"
                   onClick={handleAllOn}
                   className={`h-full px-2 rounded-md font-medium transition-colors cursor-pointer flex items-center whitespace-nowrap ${
                     allState === 'on'
                       ? 'bg-emerald-500/15 text-emerald-400 font-semibold'
-                      : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-white'
                   }`}
                 >
                   All on
                 </button>
-                <div className="w-[1px] h-2.5 bg-slate-800 mx-0.5"></div>
+                <div className="w-[1px] h-2.5 bg-slate-700/80 mx-0.5"></div>
                 <button
                   type="button"
                   onClick={handleAllOff}
                   className={`h-full px-2 rounded-md font-medium transition-colors cursor-pointer flex items-center whitespace-nowrap ${
                     allState === 'off'
                       ? 'bg-rose-500/15 text-rose-400 font-semibold'
-                      : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-white'
                   }`}
                 >
                   All off
@@ -252,7 +252,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
             <button
               type="button"
               onClick={addRule}
-              className="flex items-center gap-1 h-6.5 px-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md text-[10px] font-medium transition-all shadow-xs hover:shadow-sm cursor-pointer whitespace-nowrap flex-shrink-0"
+              className="flex items-center gap-1 h-6.5 px-2.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded-md text-[10px] font-medium transition-all shadow-xs hover:shadow-sm cursor-pointer whitespace-nowrap flex-shrink-0"
             >
               <Plus className="w-3 h-3" />
               Add Rule
@@ -267,7 +267,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
             <span className="relative group/info inline-flex items-center cursor-help">
               <svg 
                 viewBox="0 0 16 16" 
-                className="w-3.5 h-3.5 fill-slate-500 hover:fill-indigo-400 transition-colors"
+                className="w-3.5 h-3.5 fill-slate-500 hover:fill-blue-400 transition-colors"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path 
@@ -276,7 +276,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                   d="M8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0ZM8 3.5C8.69 3.5 9.25 4.06 9.25 4.75C9.25 5.44 8.69 6 8 6C7.31 6 6.75 5.44 6.75 4.75C6.75 4.06 7.31 3.5 8 3.5ZM7.7 7.2H8.3C8.74 7.2 9.1 7.56 9.1 8V11.4C9.1 11.84 8.74 12.2 8.3 12.2H7.7C7.26 12.2 6.9 11.84 6.9 11.4V8C6.9 7.56 7.26 7.2 7.7 7.2Z" 
                 />
               </svg>
-              <span className="absolute top-full left-0 mt-1.5 w-72 p-3 bg-slate-900/95 border border-slate-750 text-slate-300 text-[11px] rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none group-hover/info:opacity-100 group-hover/info:scale-100 transition-all duration-150 z-50 normal-case font-sans leading-relaxed backdrop-blur-md">
+              <span className="absolute top-full left-0 mt-1.5 w-72 p-3 bg-slate-950/95 border border-slate-700 text-slate-300 text-[11px] rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none group-hover/info:opacity-100 group-hover/info:scale-100 transition-all duration-150 z-50 normal-case font-sans leading-relaxed backdrop-blur-md">
                 <span className="font-bold text-white block uppercase tracking-wider text-[10px] mb-1">
                   Order of Operations for Scrubbing Rules
                 </span>
@@ -290,18 +290,18 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
       {/* Rules List */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[500px] lg:max-h-[620px]">
         {rules.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center border border-dashed border-slate-800 rounded-md px-4 bg-[#1E293B]/10">
-            <div className="w-8 h-8 rounded-md bg-[#1E293B]/50 flex items-center justify-center mb-2.5 border border-slate-800">
-              <HelpCircle className="w-4 h-4 text-slate-500 animate-pulse" />
+          <div className="flex flex-col items-center justify-center py-16 text-center border border-dashed border-slate-700/80 rounded-md px-4 bg-slate-900/35">
+            <div className="w-8 h-8 rounded-md bg-slate-800/70 flex items-center justify-center mb-2.5 border border-slate-700">
+              <HelpCircle className="w-4 h-4 text-slate-400 animate-pulse" />
             </div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">No Active Rules</h3>
-            <p className="text-[11px] text-slate-500 mt-1 max-w-xs">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">No Active Rules</h3>
+            <p className="text-[11px] text-slate-400 mt-1 max-w-xs">
               Add a rule or select a built-in rule set to start.
             </p>
             <button
               type="button"
               onClick={addRule}
-              className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 border border-slate-700 text-slate-300 bg-[#1E293B]/40 rounded text-[11px] font-bold hover:bg-[#1E293B]/80 transition-colors cursor-pointer uppercase tracking-wider"
+              className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 border border-slate-600 text-slate-200 bg-slate-800/60 rounded text-[11px] font-bold hover:bg-slate-700/70 transition-colors cursor-pointer uppercase tracking-wider"
             >
               <Plus className="w-3 h-3" />
               Create First Rule
@@ -329,20 +329,20 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                 onDragEnd={handleDragEnd}
                 className={`relative flex flex-col p-3 rounded border transition-all duration-150 ${
                   isDragging
-                    ? 'opacity-35 scale-[0.99] border-dashed border-indigo-500 bg-slate-900/60 ring-2 ring-indigo-500/40 shadow-inner'
+                    ? 'opacity-35 scale-[0.99] border-dashed border-blue-500 bg-slate-900/80 ring-2 ring-blue-500/40 shadow-inner'
                     : isOver
-                    ? 'ring-2 ring-indigo-500/80 border-indigo-500/80 bg-slate-850/80 shadow-lg'
+                    ? 'ring-2 ring-blue-500/80 border-blue-500/80 bg-slate-800/90 shadow-lg'
                     : rule.isActive
-                    ? 'bg-slate-800/30 border-slate-800 shadow-xs hover:border-slate-700/80'
-                    : 'bg-slate-900/40 border-slate-800/60 opacity-60 hover:opacity-80'
+                    ? 'bg-slate-900/60 border-slate-700/80 shadow-xs hover:border-slate-600'
+                    : 'bg-slate-900/40 border-slate-800/80 opacity-60 hover:opacity-80'
                 }`}
               >
                 {/* Visual Insertion Indicator Bars */}
                 {isOver && dropPosition === 'above' && !isDragging && (
-                  <div className="absolute -top-1.5 left-2 right-2 h-1 bg-indigo-500 rounded-md shadow-[0_0_8px_rgba(99,102,241,0.9)] z-30 pointer-events-none animate-pulse" />
+                  <div className="absolute -top-1.5 left-2 right-2 h-1 bg-blue-400 rounded-md shadow-[0_0_8px_rgba(96,165,250,0.9)] z-30 pointer-events-none animate-pulse" />
                 )}
                 {isOver && dropPosition === 'below' && !isDragging && (
-                  <div className="absolute -bottom-1.5 left-2 right-2 h-1 bg-indigo-500 rounded-md shadow-[0_0_8px_rgba(99,102,241,0.9)] z-30 pointer-events-none animate-pulse" />
+                  <div className="absolute -bottom-1.5 left-2 right-2 h-1 bg-blue-400 rounded-md shadow-[0_0_8px_rgba(96,165,250,0.9)] z-30 pointer-events-none animate-pulse" />
                 )}
 
                 {/* Rule Title Row */}
@@ -350,10 +350,10 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                   <div className="flex items-center gap-1.5 flex-1 min-w-0">
                     {/* Drag Handle */}
                     <div 
-                      className="flex items-center justify-center p-1 -ml-1 text-slate-500 hover:text-indigo-400 active:text-indigo-300 rounded cursor-grab active:cursor-grabbing group/grip transition-colors shrink-0"
+                      className="flex items-center justify-center p-1 -ml-1 text-slate-400 hover:text-blue-400 active:text-blue-300 rounded cursor-grab active:cursor-grabbing group/grip transition-colors shrink-0"
                       title="Click and drag to reorder rule sequence"
                     >
-                      <GripVertical className="w-4 h-4 text-slate-500 group-hover/grip:text-indigo-400" />
+                      <GripVertical className="w-4 h-4 text-slate-400 group-hover/grip:text-blue-400" />
                     </div>
 
                     {/* Rule Name Input */}
@@ -364,12 +364,12 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                         value={rule.name}
                         onChange={(e) => updateRule(rule.id, { name: e.target.value })}
                         placeholder="Enter Rule Name..."
-                        className={`text-xs font-mono font-bold bg-[#020617]/45 hover:bg-[#020617]/80 focus:bg-[#020617] px-2 py-0.5 pr-7 rounded border border-slate-800/60 focus:border-indigo-500/50 outline-none w-full min-w-0 truncate transition-all ${
-                          rule.isActive ? color.textClass : 'text-slate-500'
+                        className={`text-xs font-mono font-bold bg-slate-950/70 hover:bg-slate-950/90 focus:bg-slate-950 px-2 py-0.5 pr-7 rounded border border-slate-700/80 focus:border-blue-500/70 outline-none w-full min-w-0 truncate transition-all ${
+                          rule.isActive ? color.textClass : 'text-slate-400'
                         }`}
                         title="Click to rename rule"
                       />
-                      <Pencil className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-550 group-hover/name:text-slate-400 focus-within/name:opacity-0 pointer-events-none transition-colors" />
+                      <Pencil className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-500 group-hover/name:text-slate-300 focus-within/name:opacity-0 pointer-events-none transition-colors" />
                     </div>
                   </div>
 
@@ -380,7 +380,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                       <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border transition-colors ${
                         matchesCount > 0
                           ? color.badgeClass
-                          : 'bg-[#020617] text-slate-500 border-slate-900'
+                          : 'bg-slate-950 text-slate-400 border-slate-800'
                       }`}>
                         {matchesCount} match{matchesCount !== 1 && 'es'}
                       </span>
@@ -407,7 +407,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                       type="button"
                       onClick={() => deleteRule(rule.id)}
                       title="Delete rule"
-                      className="p-1 text-slate-500 hover:text-red-400 rounded transition-colors cursor-pointer"
+                      className="p-1 text-slate-400 hover:text-red-400 rounded transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -416,7 +416,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
 
                  {/* Regex Pattern Input */}
                 <div className="relative" draggable={false} onMouseDown={(e) => e.stopPropagation()}>
-                  <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-600 select-none">
+                  <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-500 select-none">
                     /
                   </span>
                   <input
@@ -429,17 +429,17 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                     placeholder="[a-zA-Z]+ or \d+ ..."
                     className={`w-full pl-5 pr-14 py-1.5 font-mono text-xs rounded border outline-none transition-all ${
                       !rule.isActive
-                        ? 'bg-[#020617]/50 border-slate-900 text-slate-600'
+                        ? 'bg-slate-950/50 border-slate-800 text-slate-500'
                         : isFocused
-                        ? 'border-indigo-500/50 bg-[#020617] text-slate-300 ring-1 ring-indigo-500/50'
+                        ? 'border-blue-500/70 bg-slate-950 text-slate-200 ring-1 ring-blue-500/40'
                         : !isValid
                         ? 'border-red-900/40 bg-red-950/20 text-red-300 focus:ring-1 focus:ring-red-500 focus:border-red-500'
                         : rule.pattern
-                        ? 'border-slate-900 bg-[#020617] text-slate-300 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50'
-                        : 'border-slate-800 bg-[#020617] text-slate-500 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50'
+                        ? 'border-slate-800 bg-slate-950 text-slate-200 focus:ring-1 focus:ring-blue-500/40 focus:border-blue-500/70'
+                        : 'border-slate-700/80 bg-slate-950 text-slate-400 focus:ring-1 focus:ring-blue-500/40 focus:border-blue-500/70'
                     }`}
                   />
-                  <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-[9px] text-slate-500 font-mono select-none pr-1">
+                  <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-[9px] text-slate-400 font-mono select-none pr-1">
                     /
                     {rule.flags.global && 'g'}
                     {rule.flags.caseInsensitive && 'i'}
@@ -450,7 +450,7 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
 
                 {/* Replace with Input */}
                 <div className="mt-1.5 flex items-center gap-2" draggable={false} onMouseDown={(e) => e.stopPropagation()}>
-                  <span className="text-[9px] font-mono font-bold text-slate-500 select-none w-14 shrink-0 uppercase tracking-widest text-right">
+                  <span className="text-[9px] font-mono font-bold text-slate-400 select-none w-14 shrink-0 uppercase tracking-widest text-right">
                     Replace With:
                   </span>
                   <input
@@ -461,8 +461,8 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
                     placeholder="If left blank, matched text will simply be removed"
                     className={`w-full px-2 py-1 font-mono text-xs rounded border outline-none transition-all ${
                       !rule.isActive
-                        ? 'bg-[#020617]/30 border-slate-900/50 text-slate-600 placeholder:text-slate-700'
-                        : 'border-slate-900 bg-[#020617] text-slate-300 placeholder:text-slate-600 focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50'
+                        ? 'bg-slate-950/30 border-slate-800/50 text-slate-500 placeholder:text-slate-600'
+                        : 'border-slate-800 bg-slate-950 text-slate-200 placeholder:text-slate-500 focus:ring-1 focus:ring-blue-500/40 focus:border-blue-500/70'
                     }`}
                   />
                 </div>
@@ -477,72 +477,72 @@ export default function PatternManager({ rules, onChange, ruleStats, onSaveTempl
 
                 {/* Flag Toggles */}
                 {rule.isActive && (
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-2 pt-2 border-t border-slate-900" draggable={false} onMouseDown={(e) => e.stopPropagation()}>
-                    <span className="text-[9px] uppercase tracking-wider font-bold text-slate-500 mr-1 select-none">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-2 pt-2 border-t border-slate-800" draggable={false} onMouseDown={(e) => e.stopPropagation()}>
+                    <span className="text-[9px] uppercase tracking-wider font-bold text-slate-400 mr-1 select-none">
                       Flags:
                     </span>
-                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-400 font-mono hover:text-white cursor-pointer select-none">
+                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-300 font-mono hover:text-white cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={rule.flags.global}
                         onChange={(e) => updateFlag(rule.id, 'global', e.target.checked)}
-                        className="rounded border-slate-850 text-indigo-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-indigo-500"
+                        className="rounded border-slate-700 text-blue-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-blue-500"
                       />
                       <span>g</span>
                       {/* Tooltip */}
                       <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center z-50">
-                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-800 shadow-xl whitespace-nowrap">
+                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-700 shadow-xl whitespace-nowrap">
                           Global (g) — match all occurrences
                         </span>
-                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-800 rotate-45 -mt-[4px]"></span>
+                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-700 rotate-45 -mt-[4px]"></span>
                       </span>
                     </label>
-                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-400 font-mono hover:text-white cursor-pointer select-none">
+                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-300 font-mono hover:text-white cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={rule.flags.caseInsensitive}
                         onChange={(e) => updateFlag(rule.id, 'caseInsensitive', e.target.checked)}
-                        className="rounded border-slate-850 text-indigo-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-indigo-500"
+                        className="rounded border-slate-700 text-blue-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-blue-500"
                       />
                       <span>i</span>
                       {/* Tooltip */}
                       <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center z-50">
-                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-800 shadow-xl whitespace-nowrap">
+                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-700 shadow-xl whitespace-nowrap">
                           Case Insensitive (i) — ignore case differences
                         </span>
-                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-800 rotate-45 -mt-[4px]"></span>
+                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-700 rotate-45 -mt-[4px]"></span>
                       </span>
                     </label>
-                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-400 font-mono hover:text-white cursor-pointer select-none">
+                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-300 font-mono hover:text-white cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={rule.flags.multiline}
                         onChange={(e) => updateFlag(rule.id, 'multiline', e.target.checked)}
-                        className="rounded border-slate-850 text-indigo-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-indigo-500"
+                        className="rounded border-slate-700 text-blue-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-blue-500"
                       />
                       <span>m</span>
                       {/* Tooltip */}
                       <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center z-50">
-                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-800 shadow-xl whitespace-nowrap">
+                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-700 shadow-xl whitespace-nowrap">
                           Multiline (m) — ^ and $ match start/end of lines
                         </span>
-                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-800 rotate-45 -mt-[4px]"></span>
+                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-700 rotate-45 -mt-[4px]"></span>
                       </span>
                     </label>
-                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-400 font-mono hover:text-white cursor-pointer select-none">
+                    <label className="relative group flex items-center gap-1 text-[10px] text-slate-300 font-mono hover:text-white cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={rule.flags.dotAll}
                         onChange={(e) => updateFlag(rule.id, 'dotAll', e.target.checked)}
-                        className="rounded border-slate-850 text-indigo-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-indigo-500"
+                        className="rounded border-slate-700 text-blue-600 focus:ring-0 focus:ring-offset-0 w-3 h-3 bg-slate-950 cursor-pointer accent-blue-500"
                       />
                       <span>s</span>
                       {/* Tooltip */}
                       <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex flex-col items-center z-50">
-                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-800 shadow-xl whitespace-nowrap">
+                        <span className="bg-slate-950 text-slate-200 text-[10px] font-sans px-2 py-1 rounded border border-slate-700 shadow-xl whitespace-nowrap">
                           Dot All (s) — dot (.) matches newlines
                         </span>
-                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-800 rotate-45 -mt-[4px]"></span>
+                        <span className="w-1.5 h-1.5 bg-slate-950 border-r border-b border-slate-700 rotate-45 -mt-[4px]"></span>
                       </span>
                     </label>
                   </div>

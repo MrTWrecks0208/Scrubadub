@@ -174,7 +174,7 @@ export default function CookieBanner() {
           role="region"
           className="fixed bottom-0 inset-x-0 z-[90] p-2.5 sm:p-3 animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
         >
-          <div className="max-w-[550px] mx-auto bg-[#131B2E] scale-90 border border-slate-700/80 rounded-xl shadow-2xl py-3 px-3 sm:px-3 text-slate-300 pointer-events-auto backdrop-blur-md">
+          <div className="max-w-[550px] mx-auto bg-slate-950 scale-90 border border-slate-700 rounded-xl shadow-2xl py-3 px-3 sm:px-3 text-slate-300 pointer-events-auto backdrop-blur-md">
             <div className="flex flex-col items-center text-center gap-2">
               
               {/* Header Title with Cookie Icon on same line */}
@@ -195,7 +195,7 @@ export default function CookieBanner() {
                   href="https://github.com/MrTWrecks0208/Scrubadub/blob/main/Privacy-Policy.md"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-indigo-400 hover:text-indigo-300 underline font-semibold inline-flex items-center gap-0.5"
+                  className="text-blue-400 hover:text-blue-300 underline font-semibold inline-flex items-center gap-0.5"
                 >
                 <span className="text-[11px]">Privacy Policy<ExternalLink className="w-2.5 h-2.5 inline" /></span>
                 </a><br />
@@ -206,14 +206,14 @@ export default function CookieBanner() {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="flex-0 sm:flex-initial sm:w-[110px] h-7 py-2 px-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-[11px] font-medium transition-colors shadow-xs cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
+                  className="flex-0 sm:flex-initial sm:w-[110px] h-7 py-2 px-2.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded text-[11px] font-medium transition-colors shadow-xs cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
                 >
                   Accept All
                 </button>
                 <button
                   type="button"
                   onClick={handleRejectAll}
-                  className="flex-0 sm:flex-initial sm:w-[110px] h-7 px-2.5 py-3 bg-slate-900 hover:bg-slate-700 hover:text-white hover:shadow-indigo-md text-slate-300 border border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
+                  className="flex-0 sm:flex-initial sm:w-[110px] h-7 px-2.5 py-3 bg-slate-950 hover:bg-slate-800 hover:text-white text-slate-300 border border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
                 >
                   Only Essential
                 </button>
@@ -223,7 +223,7 @@ export default function CookieBanner() {
                     setActiveTab('categories');
                     setIsModalOpen(true);
                   }}
-                  className="flex-0 sm:flex-initial sm:w-[110px] h-7 px-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap text-center"
+                  className="flex-0 sm:flex-initial sm:w-[110px] h-7 px-2.5 bg-slate-900 hover:bg-slate-800 text-slate-100 border-2 border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap text-center"
                 >
                   <Sliders className="w-3 h-3 text-slate-400" />
                   <span>Customize</span>
@@ -238,7 +238,7 @@ export default function CookieBanner() {
                     setActiveTab('ccpa');
                     setIsModalOpen(true);
                   }}
-                  className="text-indigo-400 hover:text-indigo-300 underline underline-offset-2 cursor-pointer"
+                  className="text-blue-400 hover:text-blue-300 underline underline-offset-2 cursor-pointer"
                 >
                   Do Not Sell or Share My Info (CCPA)
                 </button>
@@ -255,14 +255,14 @@ export default function CookieBanner() {
           role="dialog" 
           aria-modal="true" 
           aria-labelledby="cookie-preferences-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-xs animate-in fade-in duration-150"
         >
-          <div className="relative w-full max-w-2xl bg-[#1E293B] border border-slate-800 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-[#131B2E]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950">
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-md bg-indigo-600/20 border border-indigo-500/30 text-indigo-400">
+                <div className="p-1.5 rounded-md bg-blue-900/50 border border-blue-500/40 text-blue-400">
                   <Cookie className="w-4 h-4" />
                 </div>
                 <div>
@@ -279,7 +279,7 @@ export default function CookieBanner() {
                   href="https://github.com/MrTWrecks0208/Scrubadub/blob/main/Privacy-Policy.md"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono text-indigo-400 hover:text-white hover:bg-indigo-600 border border-indigo-500/30 transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono text-blue-300 hover:text-white hover:bg-blue-600 border border-blue-500/40 transition-colors"
                 >
                   <span>Privacy Policy</span>
                   <ExternalLink className="w-3 h-3" />
@@ -296,14 +296,14 @@ export default function CookieBanner() {
             </div>
 
             {/* Navigation Tabs */}
-            <div className="flex border-b border-slate-800 bg-[#0F172A]/70 px-5 pt-2 gap-2 text-xs">
+            <div className="flex border-b border-slate-800 bg-slate-950/70 px-5 pt-2 gap-2 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('categories')}
                 className={`pb-2.5 px-2 font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer text-[11px] flex items-center gap-1.5 ${
                   activeTab === 'categories'
-                    ? 'border-indigo-500 text-indigo-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'border-blue-400 text-blue-300'
+                    : 'border-transparent text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <Sliders className="w-3.5 h-3.5" />
@@ -315,8 +315,8 @@ export default function CookieBanner() {
                 onClick={() => setActiveTab('ccpa')}
                 className={`pb-2.5 px-2 font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer text-[11px] flex items-center gap-1.5 ${
                   activeTab === 'ccpa'
-                    ? 'border-indigo-500 text-indigo-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'border-blue-400 text-blue-300'
+                    : 'border-transparent text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <Scale className="w-3.5 h-3.5" />
@@ -342,11 +342,11 @@ export default function CookieBanner() {
                   </p>
 
                   {/* 1. Strictly Necessary */}
-                  <div className="border border-slate-800 rounded-lg p-3.5 bg-[#0F172A]/60 space-y-2">
+                  <div className="border border-slate-800 rounded-lg p-3.5 bg-slate-950/60 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Lock className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="font-semibold text-slate-200 text-xs">Essential Cookies</span>
+                        <span className="font-semibold text-slate-100 text-xs">Essential Cookies</span>
                         <span className="text-[9px] font-mono uppercase bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 px-1.5 py-0.2 rounded font-medium">
                           Always Active
                         </span>
@@ -358,11 +358,11 @@ export default function CookieBanner() {
                   </div>
 
                   {/* 2. Functional */}
-                  <div className="border border-slate-800 rounded-lg p-3.5 bg-[#0F172A]/60 space-y-2">
+                  <div className="border border-slate-800 rounded-lg p-3.5 bg-slate-950/60 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
-                        <span className="font-semibold text-slate-200 text-xs">Functional Cookies</span>
+                        <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
+                        <span className="font-semibold text-slate-100 text-xs">Functional Cookies</span>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -371,7 +371,7 @@ export default function CookieBanner() {
                           onChange={() => toggleCategory('functional')}
                           className="sr-only peer"
                         />
-                        <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                       </label>
                     </div>
                     <p className="text-[11px] text-slate-400 leading-normal">
@@ -380,11 +380,11 @@ export default function CookieBanner() {
                   </div>
 
                   {/* 3. Performance & Analytics */}
-                  <div className="border border-slate-800 rounded-lg p-3.5 bg-[#0F172A]/60 space-y-2">
+                  <div className="border border-slate-800 rounded-lg p-3.5 bg-slate-950/60 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Info className="w-3.5 h-3.5 text-indigo-400" />
-                        <span className="font-semibold text-slate-200 text-xs">Performance & Analytics Cookies</span>
+                        <Info className="w-3.5 h-3.5 text-blue-400" />
+                        <span className="font-semibold text-slate-100 text-xs">Performance & Analytics Cookies</span>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -393,7 +393,7 @@ export default function CookieBanner() {
                           onChange={() => toggleCategory('analytics')}
                           className="sr-only peer"
                         />
-                        <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                       </label>
                     </div>
                     <p className="text-[11px] text-slate-400 leading-normal">
@@ -402,11 +402,11 @@ export default function CookieBanner() {
                   </div>
 
                   {/* 4. Marketing */}
-                  <div className="border border-slate-800 rounded-lg p-3.5 bg-[#0F172A]/60 space-y-2">
+                  <div className="border border-slate-800 rounded-lg p-3.5 bg-slate-950/60 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Cookie className="w-3.5 h-3.5 text-slate-500" />
-                        <span className="font-semibold text-slate-200 text-xs">Marketing Cookies</span>
+                        <Cookie className="w-3.5 h-3.5 text-slate-400" />
+                        <span className="font-semibold text-slate-100 text-xs">Marketing Cookies</span>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -415,7 +415,7 @@ export default function CookieBanner() {
                           onChange={() => toggleCategory('marketing')}
                           className="sr-only peer"
                         />
-                        <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                       </label>
                     </div>
                     <p className="text-[11px] text-slate-400 leading-normal">
@@ -428,9 +428,9 @@ export default function CookieBanner() {
               {/* TAB 2: CCPA / CPRA NOTICE & OPT-OUT */}
               {activeTab === 'ccpa' && (
                 <div className="space-y-4">
-                  <div className="p-3.5 rounded-lg bg-indigo-950/20 border border-indigo-900/40 text-slate-300 space-y-2">
-                    <div className="flex items-center gap-2 text-indigo-300 font-bold text-xs uppercase tracking-wider">
-                      <Scale className="w-4 h-4 text-indigo-400" />
+                  <div className="p-3.5 rounded-lg bg-blue-950/40 border border-blue-800/50 text-slate-300 space-y-2">
+                    <div className="flex items-center gap-2 text-blue-300 font-bold text-xs uppercase tracking-wider">
+                      <Scale className="w-4 h-4 text-blue-400" />
                       <span>Notice for California Residents (CCPA / CPRA)</span>
                     </div>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
@@ -446,7 +446,7 @@ export default function CookieBanner() {
                   </div>
 
                   {/* Do Not Sell Switch */}
-                  <div className="border border-slate-800 rounded-lg p-4 bg-[#0F172A]/70 space-y-3">
+                  <div className="border border-slate-800 rounded-lg p-4 bg-slate-950/70 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h4 className="font-bold text-white text-xs">
@@ -467,7 +467,7 @@ export default function CookieBanner() {
                       </label>
                     </div>
 
-                    <div className="p-2.5 rounded bg-[#131B2E] border border-slate-800 text-[10px] text-emerald-400 font-mono flex items-center gap-2">
+                    <div className="p-2.5 rounded bg-slate-950 border border-slate-800 text-[10px] text-emerald-400 font-mono flex items-center gap-2">
                       <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                       <span>Affirmation: Scrubadub does not sell or rent personal information to data brokers.</span>
                     </div>
@@ -478,7 +478,7 @@ export default function CookieBanner() {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-5 py-3 border-t border-slate-800 bg-[#131B2E] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="px-5 py-3 border-t border-slate-800 bg-slate-950 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono flex-wrap">
                 <span>Preferences are stored on your device and can be updated at any time.</span>
               </div>
@@ -487,14 +487,14 @@ export default function CookieBanner() {
                <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="sm:w-[130px] h-7 px-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
+                  className="sm:w-[130px] h-7 px-2 bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
                 >
                   Accept all
                 </button>
                 <button
                   type="button"
                   onClick={handleRejectAll}
-                  className="sm:w-[130px] h-7 px-2 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
+                  className="sm:w-[130px] h-7 px-2 bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-700 rounded text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-center"
                 >
                   Only essential
                 </button>
@@ -502,7 +502,7 @@ export default function CookieBanner() {
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="sm:w-[130px] h-7 px-2 bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-500 rounded text-[11px] font-medium transition-colors shadow-xs cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-center"
+                  className="sm:w-[130px] h-7 px-2 bg-blue-600 hover:bg-blue-500 text-white border border-blue-500 rounded text-[11px] font-medium transition-colors shadow-xs cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-center"
                 >
                   <Check className="w-3 h-3" />
                   <span>Save</span>

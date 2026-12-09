@@ -342,9 +342,9 @@ export default function App() {
   }, [cleanResult]);
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-slate-300 flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-white">
+    <div className="min-h-screen bg-slate-900 text-slate-300 flex flex-col font-sans antialiased selection:bg-blue-600/40 selection:text-white">
       {/* Top Navigation Bar */}
-      <header className="min-h-16 h-16 sm:h-20 border-b border-slate-800 flex items-center justify-between py-2 px-3 sm:px-6 bg-[#1E293B] relative z-30 shadow-xs">
+      <header className="min-h-16 h-16 sm:h-20 border-b border-slate-800 flex items-center justify-between py-2 px-3 sm:px-6 bg-slate-950/75 relative z-30 shadow-xs">
         <div className="flex items-center gap-2.5">
           <img 
             src={logo} 
@@ -361,7 +361,7 @@ export default function App() {
             onCloseAuthTrigger={() => setAuthTrigger(null)}
           />
              
-          <div className="hidden sm:block h-7 w-px bg-slate-700/60"></div>
+          <div className="hidden sm:block h-7 w-px bg-slate-700/70"></div>
 
           <div className="hidden sm:flex flex-col items-start gap-1">
             <a 
@@ -390,11 +390,11 @@ export default function App() {
       <main className="flex-1 max-w-[1450px] w-full mx-auto px-2 sm:px-4 pt-3 pb-1 sm:pb-1.5 space-y-3">
         
         {/* Presets Bento Strip */}
-        <section className="bg-[#1E293B]/40 border border-slate-800 rounded-lg p-2 px-3">
+        <section className="bg-slate-800/45 border border-slate-700/80 rounded-lg p-2 px-3">
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <div className="flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-indigo-400" />
-              <h2 className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Rule Sets</h2>
+              <Sparkles className="w-3 h-3 text-blue-400" />
+              <h2 className="text-[10px] font-bold uppercase tracking-widest text-slate-300">Rule Sets</h2>
             </div>
           </div>
 
@@ -402,7 +402,7 @@ export default function App() {
             {/* Built-in Rule Sets */}
             <div>
               <div className="flex items-center justify-between mb-1 font-mono">
-                <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Built-in</div>
+                <div className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Built-in</div>
                 {(builtinCanScrollLeft || builtinCanScrollRight) && (
                   <div className="flex items-center gap-1">
                     <button
@@ -411,8 +411,8 @@ export default function App() {
                       disabled={!builtinCanScrollLeft}
                       className={`p-0.5 rounded border transition-colors ${
                         builtinCanScrollLeft
-                          ? 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer'
-                          : 'border-slate-800/40 bg-slate-900/40 text-slate-700 cursor-not-allowed opacity-40'
+                          ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer'
+                          : 'border-slate-800/50 bg-slate-900/60 text-slate-600 cursor-not-allowed opacity-40'
                       }`}
                       title="Scroll left"
                     >
@@ -424,8 +424,8 @@ export default function App() {
                       disabled={!builtinCanScrollRight}
                       className={`p-0.5 rounded border transition-colors ${
                         builtinCanScrollRight
-                          ? 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer'
-                          : 'border-slate-800/40 bg-slate-900/40 text-slate-700 cursor-not-allowed opacity-40'
+                          ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer'
+                          : 'border-slate-800/50 bg-slate-900/60 text-slate-600 cursor-not-allowed opacity-40'
                       }`}
                       title="Scroll right"
                     >
@@ -459,21 +459,21 @@ export default function App() {
                       onMouseLeave={() => setHoveredItemInfo(null)}
                       className={`flex flex-col justify-between text-left p-1.5 px-2.5 rounded border transition-all duration-150 group relative cursor-pointer min-w-[150px] max-w-[190px] flex-1 flex-shrink-0 ${
                         isSelected
-                          ? 'border-indigo-500 bg-indigo-950/40 text-white shadow-xs'
-                          : 'border-slate-800 bg-[#1E293B]/25 text-slate-400 hover:border-slate-700 hover:bg-[#1E293B]/50'
+                          ? 'border-blue-400 bg-blue-600/25 text-white shadow-xs'
+                          : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-slate-600 hover:bg-slate-800/85'
                       }`}
                     >
-                      <h3 className={`text-[11px] font-semibold truncate w-full ${isSelected ? 'text-white' : 'text-slate-300 group-hover:text-white'}`}>
+                      <h3 className={`text-[11px] font-semibold truncate w-full ${isSelected ? 'text-white' : 'text-slate-200 group-hover:text-white'}`}>
                         {preset.name}
                       </h3>
                       <div className="mt-1 flex items-center justify-between w-full text-[9px] font-mono">
                         <span className={`px-1 rounded-xs uppercase tracking-wider text-[8.5px] ${
-                          isSelected ? 'bg-indigo-500/20 text-indigo-300' : 'bg-slate-800/80 text-slate-500'
+                          isSelected ? 'bg-blue-600/40 text-blue-200' : 'bg-slate-950/75 text-slate-400'
                         }`}>
                           {preset.rules.length} rule{preset.rules.length !== 1 && 's'}
                         </span>
                         <span className={`flex items-center gap-0.5 text-[8.5px] ${
-                          isSelected ? 'text-indigo-400 font-semibold' : 'text-slate-550 group-hover:text-slate-300 transition-colors'
+                          isSelected ? 'text-blue-300 font-semibold' : 'text-slate-400 group-hover:text-slate-200 transition-colors'
                         }`}>
                           {isSelected ? 'Active' : 'Load'} <ChevronRight className="w-2.5 h-2.5" />
                         </span>
@@ -485,12 +485,12 @@ export default function App() {
             </div>
 
             {/* Custom Rule Sets */}
-            <div className="pt-1.5 border-t border-slate-800/40">
+            <div className="pt-1.5 border-t border-slate-700/80">
               <div className="flex items-center justify-between mb-1 font-mono">
-                <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                <div className="text-[9px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
                   <span>Custom</span>
-                  {templatesLoading && <Loader2 className="w-2.5 h-2.5 animate-spin text-indigo-400" />}
-                  {templates.length > 0 && <span className="text-slate-600 font-normal">({templates.length})</span>}
+                  {templatesLoading && <Loader2 className="w-2.5 h-2.5 animate-spin text-blue-400" />}
+                  {templates.length > 0 && <span className="text-slate-500 font-normal">({templates.length})</span>}
                 </div>
                 {templates.length > 0 && (customCanScrollLeft || customCanScrollRight) && (
                   <div className="flex items-center gap-1">
@@ -500,8 +500,8 @@ export default function App() {
                       disabled={!customCanScrollLeft}
                       className={`p-0.5 rounded border transition-colors ${
                         customCanScrollLeft
-                          ? 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer'
-                          : 'border-slate-800/40 bg-slate-900/40 text-slate-700 cursor-not-allowed opacity-40'
+                          ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer'
+                          : 'border-slate-800/50 bg-slate-900/60 text-slate-600 cursor-not-allowed opacity-40'
                       }`}
                       title="Scroll left"
                     >
@@ -513,8 +513,8 @@ export default function App() {
                       disabled={!customCanScrollRight}
                       className={`p-0.5 rounded border transition-colors ${
                         customCanScrollRight
-                          ? 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer'
-                          : 'border-slate-800/40 bg-slate-900/40 text-slate-700 cursor-not-allowed opacity-40'
+                          ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer'
+                          : 'border-slate-800/50 bg-slate-900/60 text-slate-600 cursor-not-allowed opacity-40'
                       }`}
                       title="Scroll right"
                     >
@@ -526,18 +526,18 @@ export default function App() {
               
               {templates.length === 0 ? (
                 templatesLoading ? (
-                  <div className="p-2.5 rounded-lg border border-dashed border-slate-800/80 bg-[#1E293B]/20 flex items-center justify-center gap-2 text-slate-400 text-xs font-mono">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-400" />
+                  <div className="p-2.5 rounded-lg border border-dashed border-slate-700 bg-slate-900/45 flex items-center justify-center gap-2 text-slate-300 text-xs font-mono">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
                     <span>Loading saved rule sets...</span>
                   </div>
                 ) : currentUser ? (
-                  <div className="p-2.5 px-3.5 rounded-lg border border-dashed border-slate-800/80 bg-[#1E293B]/20">
+                  <div className="p-2.5 px-3.5 rounded-lg border border-dashed border-slate-700 bg-slate-900/45">
                     <p className="text-[11px] text-slate-300 leading-relaxed font-normal">
                       No custom rule sets found. To create custom rule sets, create rules below and click <strong className="text-white font-semibold">"Save Rule Set"</strong> when finished.
                     </p>
                   </div>
                 ) : (
-                  <div className="p-2.5 px-3.5 rounded-lg border border-slate-800 bg-gradient-to-r from-slate-900/90 via-[#1E293B]/30 to-slate-900/90 space-y-2">
+                  <div className="p-2.5 px-3.5 rounded-lg border border-slate-700/80 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-slate-950/90 space-y-2">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
                       <div className="space-y-1">
                         <p className="text-[11px] text-slate-300 leading-snug font-normal">
@@ -554,7 +554,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setAuthTrigger({ mode: 'signin', id: Date.now() })}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white rounded text-[10px] font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 active:scale-95 text-white rounded text-[10px] font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
                         >
                           <LogIn className="w-3 h-3" />
                           <span>Sign In</span>
@@ -562,7 +562,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setAuthTrigger({ mode: 'signup', id: Date.now() })}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 hover:text-white border border-slate-700 rounded text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-100 hover:text-white border border-slate-600 rounded text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
                         >
                           <UserPlus className="w-3 h-3" />
                           <span>Create Account</span>
@@ -594,8 +594,8 @@ export default function App() {
                         onMouseLeave={() => setHoveredItemInfo(null)}
                         className={`flex flex-col justify-between text-left p-1.5 px-2.5 rounded border transition-all duration-150 group relative cursor-pointer min-w-[150px] max-w-[190px] flex-1 flex-shrink-0 ${
                           isSelected
-                            ? 'border-indigo-500 bg-indigo-950/40 text-white shadow-xs'
-                            : 'border-slate-800 bg-[#1E293B]/25 text-slate-400 hover:border-slate-700 hover:bg-[#1E293B]/50'
+                            ? 'border-blue-400 bg-blue-600/25 text-white shadow-xs'
+                            : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-slate-600 hover:bg-slate-800/85'
                         }`}
                       >
                         <button
@@ -603,17 +603,17 @@ export default function App() {
                           onClick={() => loadTemplate(template)}
                           className="flex-1 w-full flex flex-col items-start text-left cursor-pointer"
                         >
-                          <h3 className={`text-[11px] font-semibold truncate pr-5 w-full ${isSelected ? 'text-white' : 'text-slate-300 group-hover:text-white'}`}>
+                          <h3 className={`text-[11px] font-semibold truncate pr-5 w-full ${isSelected ? 'text-white' : 'text-slate-200 group-hover:text-white'}`}>
                             {template.name}
                           </h3>
                           <div className="mt-1 flex items-center justify-between w-full text-[9px] font-mono">
                             <span className={`px-1 rounded-xs uppercase tracking-wider text-[8.5px] ${
-                              isSelected ? 'bg-indigo-500/20 text-indigo-300' : 'bg-slate-800/80 text-slate-500'
+                              isSelected ? 'bg-blue-600/40 text-blue-200' : 'bg-slate-950/75 text-slate-400'
                             }`}>
                               {template.rules.length} rule{template.rules.length !== 1 && 's'}
                             </span>
                             <span className={`flex items-center gap-0.5 text-[8.5px] ${
-                              isSelected ? 'text-indigo-400 font-semibold' : 'text-slate-550 group-hover:text-slate-300 transition-colors'
+                              isSelected ? 'text-blue-300 font-semibold' : 'text-slate-400 group-hover:text-slate-200 transition-colors'
                             }`}>
                               {isSelected ? 'Active' : 'Load'} <ChevronRight className="w-2.5 h-2.5" />
                             </span>
@@ -632,7 +632,7 @@ export default function App() {
                               }
                             }
                           }}
-                          className="absolute top-1.5 right-1.5 p-0.5 rounded hover:bg-rose-950/30 text-slate-500 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                          className="absolute top-1.5 right-1.5 p-0.5 rounded hover:bg-rose-950/30 text-slate-400 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                           title="Delete Rule Set"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -672,25 +672,26 @@ export default function App() {
           <div className="lg:col-span-7 order-2 lg:order-1 space-y-4">
             
             {/* Input Panel */}
-            <div className="bg-[#1E293B]/20 border border-slate-800 rounded-lg overflow-hidden flex flex-col">
-              <div className="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#1E293B]/60">
+            <div className="bg-slate-800/45 border border-slate-700/80 rounded-lg overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between px-3.5 py-2 border-b border-slate-700/80 bg-slate-800/75">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-indigo-400" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Source Input</span>
+                  <FileText className="w-4 h-4 text-blue-400" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200">Source Input</span>
                 </div>
                 
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={clearInput}
+                    disabled={!inputText}
                     title="Clear input"
-                    className="group p-1 text-slate-400 hover:text-rose-400 rounded transition-colors cursor-pointer"
+                    className="btn-rose-hover group p-1 text-slate-300 hover:text-rose-400 rounded transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
-                    <Broom className="w-5 h-5 transition-colors text-slate-400 group-hover:text-rose-400 hover:text-rose-400" />
+                    <Broom className="w-5 h-5 transition-colors text-slate-300 group-hover:text-rose-400 hover:text-rose-400" />
                   </button>
                 </div>
               </div>
-              <div className="p-3 bg-[#020617]">
+              <div className="p-3 bg-slate-950">
                 <HighlightedTextarea
                   value={inputText}
                   onChange={setInputText}
@@ -700,10 +701,10 @@ export default function App() {
                 />
                 
                 {/* Statistics Row */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-900 text-[10px] font-mono text-slate-500">
+                <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-800 text-[10px] font-mono text-slate-400">
                   <div className="flex items-center gap-3">
-                    <span>Character: <strong className="text-slate-400">{inputText.length.toLocaleString()}</strong></span>
-                    <span>Words: <strong className="text-slate-400">{cleanResult.originalWordCount.toLocaleString()}</strong></span>
+                    <span>Character: <strong className="text-slate-200">{inputText.length.toLocaleString()}</strong></span>
+                    <span>Words: <strong className="text-slate-200">{cleanResult.originalWordCount.toLocaleString()}</strong></span>
                   </div>
                   <div className="relative group/sample-btn">
                     <button
@@ -713,13 +714,13 @@ export default function App() {
                         setInputText(randomPreset.sampleText);
                         setSelectedPresetId(null);
                       }}
-                      className="flex items-center gap-1.5 px-2 py-1 bg-slate-800/80 hover:bg-slate-700/80 active:scale-95 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 rounded text-[10px] font-sans font-semibold tracking-wide cursor-pointer transition-all shadow-xs"
+                      className="flex items-center gap-1.5 px-2 py-1 bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-slate-200 hover:text-white border border-slate-600 hover:border-blue-400/70 rounded text-[10px] font-sans font-semibold tracking-wide cursor-pointer transition-all shadow-xs"
                     >
-                      <RefreshCw className="w-3 h-3 text-indigo-400 group-hover/sample-btn:rotate-180 transition-transform duration-300" />
+                      <RefreshCw className="w-3 h-3 text-blue-400 group-hover/sample-btn:rotate-180 transition-transform duration-300" />
                       <span>Generate Sample Data</span>
                     </button>
 
-                    <div className="absolute bottom-full right-0 mb-1.5 w-64 p-2.5 bg-slate-900/95 border border-slate-700 text-slate-300 text-[11px] rounded-lg shadow-2xl opacity-0 scale-95 pointer-events-none group-hover/sample-btn:opacity-100 group-hover/sample-btn:scale-100 transition-all duration-150 z-50 normal-case font-sans leading-relaxed backdrop-blur-md">
+                    <div className="absolute bottom-full right-0 mb-1.5 w-64 p-2.5 bg-slate-950/95 border border-slate-700 text-slate-300 text-[11px] rounded-lg shadow-2xl opacity-0 scale-95 pointer-events-none group-hover/sample-btn:opacity-100 group-hover/sample-btn:scale-100 transition-all duration-150 z-50 normal-case font-sans leading-relaxed backdrop-blur-md">
                       <span className="font-bold text-white block text-[10px] uppercase tracking-wider mb-1">
                         Generate Sample Data
                       </span>
@@ -731,13 +732,13 @@ export default function App() {
             </div>
 
             {/* Output / Resulting Box Card */}
-            <div className="bg-[#1E293B]/20 border border-slate-800 rounded-lg overflow-hidden">
+            <div className="bg-slate-800/45 border border-slate-700/80 rounded-lg overflow-hidden">
               
               {/* Header */}
-              <div className="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#1E293B]/60">
+              <div className="flex items-center justify-between px-3.5 py-2 border-b border-slate-700/80 bg-slate-800/75">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Scrubbed Output</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200">Scrubbed Output</span>
                 </div>
                 
                 <div className="flex items-center gap-1">
@@ -746,7 +747,7 @@ export default function App() {
                     onClick={() => copyToClipboard(cleanResult.cleanedText, false)}
                     disabled={!cleanResult.cleanedText}
                     title="Copy scrubbed output"
-                    className="group p-1 text-white hover:text-emerald-400 rounded transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                    className="btn-emerald-hover group p-1 text-white hover:text-emerald-400 rounded transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
                     {copySuccess ? (
                       <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-emerald-400">
@@ -762,7 +763,7 @@ export default function App() {
                     onClick={downloadTextFile}
                     disabled={!cleanResult.cleanedText}
                     title="Download scrubbed output"
-                    className="group p-1 text-white hover:text-emerald-400 rounded transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                    className="btn-emerald-hover group p-1 text-white hover:text-emerald-400 rounded transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
                     <DownloadIcon className="w-3.5 h-3.5 transition-colors text-white group-hover:text-emerald-400 hover:text-emerald-400" />
                   </button>
@@ -770,20 +771,20 @@ export default function App() {
               </div>
 
               {/* Output Content */}
-              <div className="p-3 bg-[#020617]">
+              <div className="p-3 bg-slate-950">
                 <div className="space-y-3">
                   <textarea
                     value={cleanResult.cleanedText}
                     readOnly
                     placeholder="Scrubbed output will render here..."
-                    className="w-full h-64 sm:h-80 font-mono text-xs text-slate-400 bg-transparent border-0 outline-none resize-y placeholder:text-slate-600 select-all"
+                    className="w-full h-64 sm:h-80 font-mono text-xs text-slate-200 bg-transparent border-0 outline-none resize-y placeholder:text-slate-600 select-all"
                     spellCheck={false}
                   />
 
                   {/* Compact stats bar */}
-                  <div className="grid grid-cols-4 gap-2 p-2 bg-[#1E293B]/30 rounded border border-slate-900 text-center">
+                  <div className="grid grid-cols-4 gap-2 p-2 bg-slate-900/60 rounded border border-slate-800 text-center">
                     <div>
-                      <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">
+                      <div className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
                         Characters
                       </div>
                       <div className="text-sm font-semibold text-rose-500 mt-0.5">
@@ -792,7 +793,7 @@ export default function App() {
                     </div>
                     
                     <div>
-                      <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">
+                      <div className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
                         Words
                       </div>
                       <div className="text-sm font-semibold text-amber-500 mt-0.5">
@@ -801,19 +802,19 @@ export default function App() {
                     </div>
 
                     <div>
-                      <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">
+                      <div className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
                         Matches Scrubbed
                       </div>
-                      <div className="text-sm font-semibold text-cyan-500 mt-0.5">
+                      <div className="text-sm font-semibold text-cyan-400 mt-0.5">
                         {cleanResult.totalMatchesRemoved.toLocaleString()}
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">
+                      <div className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
                         Reduced By
                       </div>
-                      <div className={`text-sm font-semibold mt-0.5 ${reductionPercentage > 0 ? 'text-emerald-500' : 'text-slate-500'}`}>
+                      <div className={`text-sm font-semibold mt-0.5 ${reductionPercentage > 0 ? 'text-emerald-500' : 'text-slate-400'}`}>
                         -{reductionPercentage}%
                       </div>
                     </div>
@@ -828,7 +829,7 @@ export default function App() {
       </main>
 
       {/* Application Footer */}
-      <footer className="border-t border-slate-800/80 bg-indigo-600 py-1.5 px-4 sm:px-8 text-sm text-white mt-auto">
+      <footer className="border-t border-slate-800 bg-slate-950 py-1.5 px-4 sm:px-8 text-sm text-white mt-auto">
         <div className="max-w-[1450px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px]">
           <img 
             src={logo} 
@@ -875,14 +876,14 @@ export default function App() {
 
       {/* Save Rule Set Modal */}
       {isSaveModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="relative w-full max-w-sm bg-[#1E293B] border border-slate-800 rounded-xl shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xs">
+          <div className="relative w-full max-w-sm bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
             
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-[#131B2E]/60">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/90">
               <div className="flex items-center gap-2">
-                <Bookmark className="w-4 h-4 text-indigo-400" />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                <Bookmark className="w-4 h-4 text-blue-400" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-100">
                   Save Custom Rule Set
                 </span>
                 {currentUser && (
@@ -911,7 +912,7 @@ export default function App() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+                  <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-300 mb-1">
                     Rule Set Name
                   </label>
                   <input
@@ -922,12 +923,12 @@ export default function App() {
                     required
                     maxLength={40}
                     disabled={saveLoading}
-                    className="w-full px-3 py-1.5 bg-[#020617] border border-slate-800 rounded-md text-xs font-mono text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all placeholder:text-slate-700"
+                    className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-md text-xs font-mono text-slate-100 outline-none focus:border-blue-500/70 focus:ring-1 focus:ring-blue-500/40 transition-all placeholder:text-slate-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+                  <label className="block text-[9px] font-bold uppercase tracking-widest text-slate-300 mb-1">
                     Description (Optional)
                   </label>
                   <textarea
@@ -937,7 +938,7 @@ export default function App() {
                     maxLength={120}
                     rows={2}
                     disabled={saveLoading}
-                    className="w-full px-3 py-1.5 bg-[#020617] border border-slate-800 rounded-md text-xs font-mono text-slate-200 outline-none resize-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all placeholder:text-slate-700"
+                    className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-md text-xs font-mono text-slate-100 outline-none resize-none focus:border-blue-500/70 focus:ring-1 focus:ring-blue-500/40 transition-all placeholder:text-slate-600"
                   />
                 </div>
               </div>
@@ -948,14 +949,14 @@ export default function App() {
                   type="button"
                   onClick={() => setIsSaveModalOpen(false)}
                   disabled={saveLoading}
-                  className="flex-1 h-8 flex items-center justify-center bg-slate-800 hover:bg-slate-750 text-slate-300 rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
+                  className="flex-1 h-8 flex items-center justify-center bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-700 rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saveLoading}
-                  className="flex-1 h-8 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md text-xs font-semibold uppercase tracking-wider transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                  className="flex-1 h-8 flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded-md text-xs font-semibold uppercase tracking-wider transition-all shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {saveLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -972,8 +973,8 @@ export default function App() {
 
       {/* Auth Prompt Modal */}
       {isAuthPromptOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="relative w-full max-w-md bg-[#1E293B] border border-slate-800 rounded-xl shadow-2xl p-6 text-center space-y-4 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xs">
+          <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl p-6 text-center space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <button
               type="button"
               onClick={() => setIsAuthPromptOpen(false)}
@@ -982,7 +983,7 @@ export default function App() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-12 h-12 rounded-md bg-indigo-950/80 border border-indigo-700/50 flex items-center justify-center mx-auto text-indigo-400">
+            <div className="w-12 h-12 rounded-md bg-blue-950/80 border border-blue-500/50 flex items-center justify-center mx-auto text-blue-400">
               <Bookmark className="w-6 h-6" />
             </div>
             
@@ -1008,7 +1009,7 @@ export default function App() {
                   setIsAuthPromptOpen(false);
                   setAuthTrigger({ mode: 'signin', id: Date.now() });
                 }}
-                className="flex-1 h-8.5 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer shadow-xs"
+                className="flex-1 h-8.5 flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer shadow-xs"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
@@ -1019,7 +1020,7 @@ export default function App() {
                   setIsAuthPromptOpen(false);
                   setAuthTrigger({ mode: 'signup', id: Date.now() });
                 }}
-                className="flex-1 h-8.5 flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
+                className="flex-1 h-8.5 flex items-center justify-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-slate-100 hover:text-white border border-slate-700 rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Create Account</span>
@@ -1031,7 +1032,7 @@ export default function App() {
       {/* Floating Rule Breakdown Tooltip */}
       {hoveredItemInfo && (
         <div 
-          className="fixed w-80 bg-slate-900/95 border border-slate-750 rounded-xl p-4 shadow-2xl z-50 backdrop-blur-md pointer-events-none transition-opacity duration-150 ease-out text-left font-sans"
+          className="fixed w-80 bg-slate-950/95 border border-slate-700 rounded-xl p-4 shadow-2xl z-50 backdrop-blur-md pointer-events-none transition-opacity duration-150 ease-out text-left font-sans"
           style={{
             top: `${Math.min(window.innerHeight - 260, hoveredItemInfo.rect.bottom + 8)}px`,
             left: `${Math.max(12, Math.min(window.innerWidth - 332, hoveredItemInfo.rect.left + hoveredItemInfo.rect.width / 2 - 160))}px`
@@ -1046,26 +1047,26 @@ export default function App() {
             </div>
             
             <div className="border-t border-slate-800 pt-2">
-              <h5 className="text-[9px] font-mono text-indigo-400 uppercase tracking-widest mb-1.5">Rule Breakdown</h5>
+              <h5 className="text-[9px] font-mono text-blue-400 uppercase tracking-widest mb-1.5">Rule Breakdown</h5>
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                 {hoveredItemInfo.rules && hoveredItemInfo.rules.map((rule, rIdx) => (
-                  <div key={rule.id || rIdx} className="bg-slate-950/60 p-2 rounded border border-slate-800/80 font-mono text-[10px]">
-                    <div className="font-bold text-slate-300 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-md bg-indigo-500"></span>
+                  <div key={rule.id || rIdx} className="bg-slate-900/85 p-2 rounded border border-slate-800 font-mono text-[10px]">
+                    <div className="font-bold text-slate-100 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-md bg-blue-400"></span>
                       {rule.name}
                     </div>
-                    <div className="mt-1 text-slate-400 overflow-x-auto whitespace-pre scrollbar-none py-0.5">
-                      <span className="text-slate-550">Find:</span> <code className="text-amber-400 bg-amber-950/20 px-1 py-0.5 rounded">{rule.pattern}</code>
+                    <div className="mt-1 text-slate-300 overflow-x-auto whitespace-pre scrollbar-none py-0.5">
+                      <span className="text-slate-400">Find:</span> <code className="text-amber-400 bg-amber-950/20 px-1 py-0.5 rounded">{rule.pattern}</code>
                     </div>
-                    <div className="mt-0.5 text-slate-400 overflow-x-auto whitespace-pre scrollbar-none py-0.5">
-                      <span className="text-slate-550">Replace:</span> <code className="text-emerald-400 bg-emerald-950/20 px-1 py-0.5 rounded">{rule.replacement || '""'}</code>
+                    <div className="mt-0.5 text-slate-300 overflow-x-auto whitespace-pre scrollbar-none py-0.5">
+                      <span className="text-slate-400">Replace:</span> <code className="text-emerald-400 bg-emerald-950/20 px-1 py-0.5 rounded">{rule.replacement || '""'}</code>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
             
-            <div className="text-[9px] text-slate-500 font-mono flex items-center justify-between border-t border-slate-800/40 pt-1.5">
+            <div className="text-[9px] text-slate-400 font-mono flex items-center justify-between border-t border-slate-800 pt-1.5">
               <span>Total: {hoveredItemInfo.rules ? hoveredItemInfo.rules.length : 0} patterns</span>
               <span>Click to load ruleset</span>
             </div>

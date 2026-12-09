@@ -304,17 +304,17 @@ export default function HighlightedTextarea({ value, onChange, placeholder, rule
           height: 8px !important;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-          background: rgba(30, 41, 59, 0.3) !important;
+          background: rgba(2, 6, 23, 0.8) !important;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(99, 102, 241, 0.4) !important;
+          background: rgba(59, 130, 246, 0.4) !important;
           border-radius: 4px !important;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(99, 102, 241, 0.6) !important;
+          background: rgba(96, 165, 250, 0.7) !important;
         }
         .custom-scrollbar {
-          scrollbar-color: rgba(99, 102, 241, 0.4) rgba(30, 41, 59, 0.3) !important;
+          scrollbar-color: rgba(59, 130, 246, 0.4) rgba(2, 6, 23, 0.8) !important;
           scrollbar-width: thin !important;
         }
 
@@ -354,7 +354,7 @@ export default function HighlightedTextarea({ value, onChange, placeholder, rule
       `}</style>
  
       {/* Overlay Editor Container */}
-      <div className="relative w-full h-64 sm:h-80 bg-[#020617] rounded border border-slate-900/50 overflow-hidden">
+      <div className="relative w-full h-64 sm:h-80 bg-slate-950 rounded border border-slate-800 overflow-hidden">
         {/* Backdrop Div (highlights are rendered here) */}
         <div
           ref={backdropRef}
@@ -395,7 +395,7 @@ export default function HighlightedTextarea({ value, onChange, placeholder, rule
           onScroll={handleScroll}
           placeholder={placeholder}
           style={{ background: 'transparent' }}
-          className="sync-text-styles custom-scrollbar absolute inset-0 overflow-auto text-slate-300 caret-indigo-400 focus:ring-0 focus:outline-hidden resize-none"
+          className="sync-text-styles custom-scrollbar absolute inset-0 overflow-auto text-slate-200 placeholder:text-slate-600 caret-blue-400 focus:ring-0 focus:outline-hidden resize-none"
           spellCheck={false}
         />
       </div>
@@ -407,9 +407,9 @@ export default function HighlightedTextarea({ value, onChange, placeholder, rule
       )}
  
       {/* Mini status helper */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[9px] font-mono font-bold text-slate-500 uppercase tracking-wider px-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider px-1">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-slate-400">
+          <span className="text-slate-300">
             Matched Regions ({activeMatchesCount > 0 ? activeMatchesCount : rulesWithMatches.reduce((acc, r) => acc + getRuleMatchCount(r), 0)}):
           </span>
           {rulesWithMatches.length > 0 ? (
@@ -434,10 +434,10 @@ export default function HighlightedTextarea({ value, onChange, placeholder, rule
               })}
             </div>
           ) : (
-            <span className="text-slate-600 font-medium">None</span>
+            <span className="text-slate-500 font-medium">None</span>
           )}
         </div>
-        <div className="text-slate-600">
+        <div className="text-slate-500">
         </div>
       </div>
     </div>
