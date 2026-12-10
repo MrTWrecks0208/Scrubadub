@@ -703,7 +703,7 @@ export default function App() {
                 {/* Statistics Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-800 text-[10px] font-mono text-slate-400">
                   <div className="flex items-center gap-3">
-                    <span>Character: <strong className="text-slate-200">{inputText.length.toLocaleString()}</strong></span>
+                    <span>Characters: <strong className="text-slate-200">{inputText.length.toLocaleString()}</strong></span>
                     <span>Words: <strong className="text-slate-200">{cleanResult.originalWordCount.toLocaleString()}</strong></span>
                   </div>
                   <div className="relative group/sample-btn">

@@ -118,7 +118,7 @@ export default function AIRegexGenerator({ onAddRule, sampleText, existingRules 
             disabled
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder={"This feature will be available once it's ready.\n - Mr. T-Wrecks, Scrubadub Creator"}
+            placeholder={`This feature will be available soon.`}
             rows={2}
             className="w-full px-3 py-2 text-xs text-slate-200 bg-slate-950 border border-slate-800 cursor-not-allowed rounded outline-none placeholder:text-slate-500 focus:ring-1 focus:ring-blue-500/50 focus:border-blue-500/50 resize-none font-sans"
           />
