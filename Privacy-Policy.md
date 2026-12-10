@@ -18,7 +18,7 @@ If you choose to create an account, we collect only the information necessary to
 
 Providing an email address is not required unless you choose to create an account.
 
-We do not collect or require your name, phone number, physical address, payment information, or other personal information to use Scrubadub.
+We do not collect or require any other personal information to use Scrubadub.
 
 We do not use your email address for marketing, advertising, promotional messages, newsletters, or any other routine communications. We may use it to contact you if there is an important account or security issue, such as a security breach or other emergency affecting the service.
 
